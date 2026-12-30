@@ -24,7 +24,6 @@
 - https://mathiasadant.be, via Netlify (gratis), gekoppeld aan `main`. Instellingen staan in `netlify.toml`. GitHub Pages wordt niet gebruikt: dat bleef hangen.
 - De naam staat bij OVH, met de DNS daar: `@` A `75.2.60.5` en `www` CNAME `mathiasadant.netlify.app`.
 - Gratis heeft Netlify een maandlimiet, en elke keer online zetten telt mee. Bundel daarom wijzigingen.
-- Voor Google: titel, beschrijving en gegevens bovenaan `docs/index.html`, plus `robots.txt` en `sitemap.xml`. Pas `lastmod` in de sitemap aan bij een wijziging. Voor Google is de site een pagina.
 - Kijk na elke wijziging op het echte adres of alles werkt.
 
 ## Nog aan te vullen
