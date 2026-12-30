@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>Mathias Adant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mathias Adant, jonge muzikant op sopraansax, altsax en klarinet. Speelt in de Koninklijke Harmonie Sint-Odrada en in Big Band Hakuna Matata.">
+<meta name="theme-color" content="#1f1f1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1b1a'/%3E%3Cpath d='M7 25V7l9 13 9-13v18' fill='none' stroke='%23d9b56a' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Syne;src:url(fonts/syne.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Italiana;src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Raleway;src:url(fonts/raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{--zwart:#1f1f1f;--papier:#d6d6d6;--grijs:#ccc;--midden:#a0a09f;--blauw:#373b4d;--zand:#c7bca3;--ink:#000;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--zwart)}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--zwart);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--zand);outline-offset:3px}
+h2:focus{outline:0}
+[data-pagina][hidden]{display:none}
+
+header{position:sticky;top:0;z-index:5;background:var(--zwart) repeating-linear-gradient(135deg,#0000 0 2px,#ffffff08 2px 3px);box-shadow:0 1px 3px #0009;color:#fff}
+#paginatitel,#menuknop,#omhoog{display:none}
+nav div{max-width:980px;margin:auto;height:58px;padding:0 36px;display:flex;gap:44px}
+nav a{display:flex;align-items:center;text-decoration:none;text-transform:uppercase;white-space:nowrap;font:400 16px/1.4 Raleway,"Helvetica Neue",Arial,sans-serif}
+nav a:hover,nav a[aria-current]{color:var(--zand)}
+
+/* Grote foto met naam. Eigen foto: vervang beelden/park.webp en haal de gele tekst weg */
+#opening{position:relative;height:calc(100vh - 118px);height:calc(100svh - 118px);min-height:460px;max-height:900px;overflow:hidden;color:#fff}
+#opening img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 60%}
+#opening::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 25%,#1f1f1f73 60%)}
+.titel{position:absolute;z-index:1;right:max(7vw,20px);top:52%;transform:translateY(-50%)}
+.titel p{border-top:2px solid #fff;margin-top:clamp(12px,1.6vw,26px);padding-top:clamp(8px,1vw,16px);font-size:clamp(16px,1.9vw,30px);line-height:1.3}
+.titel span{display:block;font-size:.82em;opacity:.9}
+
+/* Het podium: het gekozen instrument is scherp, de andere staan wazig achteraan */
+#podium{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:600px;max-height:1000px;overflow:hidden;color:#fff;background:#6f5d49}
+.licht{position:absolute;inset:0;opacity:0}
+.schaduw{position:absolute;inset:0;background:linear-gradient(90deg,#0000 30%,#1f1f1f80 75%),linear-gradient(0deg,#1f1f1fb0,#0000 32%)}
+#podium{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#podium.sleept,#podium.sleept button{cursor:grabbing}
+.ins{position:absolute;left:0;top:0;height:112%;transform-origin:50% 50%;will-change:transform}
+.ins img{display:block;height:100%;width:auto;pointer-events:none}
+.ins img+img{position:absolute;left:50%;top:-12.5%;height:125%;max-width:none;transform:translateX(-50%)}
+.naam{position:absolute;z-index:3;right:max(6vw,24px);top:50%;transform:translateY(-50%);width:min(47vw,680px)}
+h1{font:700 clamp(56px,7.4vw,124px)/.95 Syne,system-ui,sans-serif;letter-spacing:-.035em}
+/* Namen en uitleg schuiven mee met de instrumenten */
+.kies{position:relative;height:clamp(56px,5vw,72px);border-bottom:1px solid #ffffffb0}
+.kies button{position:absolute;left:50%;top:0;height:100%;min-width:48px;padding:0 6px;background:none;border:0;color:#fff;font:600 clamp(20px,2.3vw,36px)/1.2 Syne,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:inherit}
+.kies button:focus-visible{outline-offset:-4px}
+.kies::after{content:"";position:absolute;left:50%;bottom:0;width:clamp(70px,8vw,120px);height:3px;background:var(--zand);transform:translateX(-50%)}
+#uitleg{position:relative;height:3.6em;margin-top:18px;font-size:18px;text-align:center}
+#uitleg p{position:absolute;inset:0;padding:0 8px;text-wrap:balance}
+
+.vel{max-width:980px;margin:auto;background:var(--papier)}
+/* Bio */
+#bio{display:grid;grid-template-columns:minmax(0,439fr) minmax(0,464fr);gap:20px;padding:23px 31px 57px 26px}
+.leeg{display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(circle at 74% 20%,#e6d3ab 0 7%,#0000 8%),radial-gradient(circle at 28% 34%,#c6a878 0 11%,#0000 12%),radial-gradient(circle at 60% 48%,#b3946766 0 15%,#0000 16%),linear-gradient(160deg,#a99679,#4a4038)}
+.staand{position:relative;aspect-ratio:439/771}.staand img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.kop{font:500 clamp(52px,6.2vw,76px)/1.05 Bodoni,Didot,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 28;letter-spacing:-.02em}
+#bio .kop{text-align:center;margin:4px 0 30px}
+#bio p{font-size:18px;margin-bottom:18px}#bio p:first-of-type{font-size:22px;line-height:1.4;font-weight:500}
+.niks{font-size:20px;padding:6px 0 30px}#fotos .niks{text-align:center;padding:90px 20px}
+/* Video */
+#video{background:var(--grijs)}
+#video>div{max-width:980px;margin:auto;padding:24px 40px 40px}
+#video .kop{font-size:clamp(46px,5vw,60px);margin-bottom:26px}
+.twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px}
+figcaption{font-size:16px;line-height:1.4;padding-top:10px}
+.kader{position:relative;overflow:hidden}
+.kader img{position:absolute;left:50%;top:50%;height:auto;width:var(--b);transform:translate(-50%,-50%) rotate(var(--r))}
+.twee .kader{aspect-ratio:16/9}
+/* Audio, onder de video's: balkje van de speler, tot er een echte opname staat */
+#video #audio{margin-top:56px}
+.speler{position:relative;height:48px;background:var(--zwart)}
+.speler::before{content:"";position:absolute;left:20px;top:16px;border:solid #0000;border-width:8px 0 8px 14px;border-left-color:#fff}
+.speler::after{content:"";position:absolute;left:52px;right:20px;top:23px;height:2px;background:var(--midden)}
+.twee audio{display:block;width:100%;height:48px;background:var(--zwart);color-scheme:dark}
+.sopraan{background:radial-gradient(circle at 78% 24%,#f1d9a466 0 9%,#0000 11%),radial-gradient(circle at 16% 62%,#d9b56a55 0 13%,#0000 15%),linear-gradient(100deg,#3a2c20,#a88656 48%,#6d5840)}
+.alt{background:radial-gradient(circle at 80% 20%,#f2a65a66 0 9%,#0000 11%),radial-gradient(circle at 14% 34%,#c8683a77 0 13%,#0000 15%),linear-gradient(100deg,#26130e,#8d4a2a 48%,#55301f)}
+.klar{background:radial-gradient(circle at 78% 26%,#e9e4d666 0 9%,#0000 11%),radial-gradient(circle at 16% 66%,#c3ab8455 0 13%,#0000 15%),linear-gradient(100deg,#3d4146,#a8a79f 46%,#66645f)}
+/* Foto's */
+#fotos{background:#fff;padding:40px 36px 48px}
+.rij{display:flex;gap:28px 22px}.rij+.rij{margin-top:22px}
+.rij figure{flex:var(--f) 1 0}
+.rij .kader,.rij .leeg{aspect-ratio:var(--f)}
+/* Contact */
+.band{background:var(--blauw);color:#fff}
+.band>div{max-width:980px;margin:auto;padding:32px 34px 43px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,428px);align-items:center;gap:24px}
+.band h2{font:400 clamp(52px,5.6vw,74px)/1.1 Playfair,Georgia,serif;text-align:center}
+.band .kader{aspect-ratio:3/2;border:2px solid #000}
+#contact .vel{padding:18px 19px 22px 22px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;background:var(--midden);border:2px solid #e6e6e6;padding:58px 60px 40px}
+.breed{grid-column:1/-1}
+input,textarea{width:100%;min-height:65px;padding:12px 17px;font:400 17px/1.4 Figtree,system-ui,sans-serif;color:#000;background:#fff;border:2px solid var(--blauw);border-radius:0}
+::placeholder{color:#4a4a4a;opacity:1}
+textarea{min-height:126px;resize:vertical;display:block}
+.stuur{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+#melding{flex:1 1 240px}
+.stuur button{min-width:186px;min-height:52px;background:var(--blauw);color:#fff;border:0;font:600 17px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.stuur button:hover{background:#22263a}
+
+footer{color:#fff;text-align:center;padding:10px 20px 48px;display:grid;gap:10px;justify-items:center;font-size:16px}
+[data-pagina]>section{scroll-margin-top:200px}
+/* Bronvermelding van de foto's: klein i-knopje op Instrumenten */
+[data-pagina=instrumenten]{position:relative}
+#bronnen{position:absolute;z-index:4;left:8px;top:8px;color:#fff;font-size:13px;line-height:1.5}
+#bronnen summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer;opacity:.6;font:600 12px/1 Figtree,system-ui,sans-serif;position:relative}
+#bronnen summary::before{content:"";position:absolute;inset:12px;border:1px solid #fff;border-radius:50%}
+#bronnen summary::-webkit-details-marker{display:none}#bronnen[open] summary,#bronnen summary:hover{opacity:1}
+#bronnen small{display:block;font-size:13px;width:min(420px,calc(100vw - 40px));margin-left:12px;padding:14px 16px;background:#1f1f1ff2}
+#sociaal{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}#sociaal>a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}#sociaal svg{width:24px;height:24px;fill:none;stroke:#1f1f1f;stroke-width:2}#sociaal .vol{fill:#1f1f1f;stroke:none}
+footer a{overflow-wrap:anywhere}
+@media(max-width:820px){
+ #podium{max-height:none;min-height:540px}
+ .schaduw{background:linear-gradient(0deg,#1f1f1ff2 12%,#1f1f1fb8 38%,#0000 62%)}
+ .ins{height:74%}
+ .naam{left:20px;right:20px;width:auto;top:auto;bottom:22px;transform:none}
+ #opening{height:auto;min-height:0;aspect-ratio:900/575}h1{font-size:clamp(38px,12vw,96px)}.titel{right:6vw;top:60%}
+ .kies button{font-size:clamp(17px,4.9vw,28px)}
+ #uitleg{margin-top:12px;height:3em}
+ nav div{padding:0 20px;justify-content:space-between;gap:10px}
+}
+@media(max-width:820px){.band h2{font-size:clamp(38px,6.2vw,56px)}}
+@media(max-width:640px){
+ header{height:78px;display:flex;align-items:center;justify-content:flex-end;padding-right:max(9vw,20px)}
+ #paginatitel{display:block;position:absolute;left:18px;bottom:12px;font:400 min(54px,calc((100vw - 112px)/var(--n)*1.58))/1 Italiana,Georgia,serif;text-transform:uppercase;white-space:nowrap}
+ #menuknop{display:grid;place-items:center;position:relative;z-index:7;width:48px;height:48px;padding:0;background:var(--zwart);border:1px solid #fff;border-radius:50%;cursor:pointer}
+ #menuknop svg{width:23px;height:20px;overflow:visible;fill:none;stroke:#fff;stroke-width:2}
+ #menuknop path+path{display:none}
+ .open{overflow:hidden}.open #menuknop{background:#fff}.open #menuknop svg{stroke:var(--zwart)}.open #menuknop path{display:none}.open #menuknop path+path{display:inline}
+ #menu{position:fixed;inset:0;z-index:6;background:var(--zwart);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow-y:auto}
+ .open #menu{opacity:1;visibility:visible}
+ #menu div{height:auto;min-height:100%;max-width:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:80px 20px 40px}
+ #menu a{min-height:52px;padding:0 20px;font-size:20px;font-weight:300}
+ #omhoog{display:grid;place-items:center;position:fixed;right:20px;bottom:20px;z-index:4;width:50px;height:50px;padding:0;border-radius:50%;background:var(--zwart);border:1px solid #a0a09f;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:pointer}
+ #omhoog.zichtbaar{opacity:1;visibility:visible}
+ #omhoog svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8}
+ #bio .kop,#video .kop:not(#audio){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #bio,.twee,.band>div,form{grid-template-columns:minmax(0,1fr)}
+ .vel{margin:0 3.2vw}
+ #bio{padding:11px 11px 28px;gap:14px}.staand{aspect-ratio:2/3}#bio p{font-size:17px}#bio p:first-of-type{font-size:20px}
+ #video>div{padding:20px 20px 36px}#video #audio{margin:44px 0 18px}
+ #fotos{padding:26px 14px 36px}.rij{display:grid;gap:22px;justify-items:center}.rij figure{width:100%}.rij figure:not(.vol){width:76%}
+ .band>div{padding:18px 20px 36px;gap:14px}.band h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #contact .vel{padding:12px 11px 16px}form{padding:20px 10px 34px}.stuur button{order:-1}.stuur{justify-content:flex-start}#melding{flex-basis:100%}
+ #podium{height:calc(100svh - 78px)}.ins{height:69%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span id="paginatitel" aria-hidden="true"></span>
+  <button id="menuknop" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 17" aria-hidden="true"><path d="M0 1.5h20M0 8.5h20M0 15.5h20"/><path d="M3 1.5l14 14M17 1.5l-14 14"/></svg></button>
+  <nav id="menu" aria-label="Hoofdmenu"><div><a href="#home">Home</a><a href="#bio">Bio</a><a href="#instrumenten">Instrumenten</a><a href="#video">Video</a><a href="#fotos">Foto's</a><a href="#contact">Contact</a></div></nav>
+</header>
+<main>
+<div data-pagina="home">
+<section id="opening">
+  <img src="beelden/park.webp" alt="Bank in een park" width="1800" height="1200">
+  <div class="titel"><h1>Mathias<br>Adant</h1><p>Sopraansax, altsax &amp; klarinet<span>Jazz, klassiek, blues &amp; bigband</span></p></div>
+</section>
+</div>
+
+<div data-pagina="instrumenten" hidden>
+<details id="bronnen"><summary aria-label="Wie maakte de foto's?">i</summary><small>Foto van het park: Ryan Conrow, via <a href="https://www.pexels.com/photo/selective-focus-photography-of-brown-wooden-bench-1178495/">Pexels</a>. Foto bij de bio: Maksim Goncharenok, via <a href="https://www.pexels.com/photo/a-wooden-bench-on-the-park-near-the-trees-5552809/">Pexels</a>. De instrumenten zijn voorbeeldfoto's: Yamaha Corporation, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg">sopraansax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.png">altsax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Clarinet_YCL-457II-22.png">klarinet</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Bewerkt: uitgesneden, verkleind en deels wazig gemaakt.</small></details>
+<section id="podium" aria-label="De instrumenten">
+  <div id="lichten"></div>
+  <div id="drie" aria-hidden="true"></div>
+  <div class="schaduw"></div>
+  <div class="naam">
+    <div class="kies" id="kies" role="group" aria-label="Kies een instrument"></div>
+    <div id="uitleg"></div>
+  </div>
+</section>
+
+</div>
+
+<div data-pagina="bio" hidden><section id="bio" class="vel">
+  <div class="staand"><img src="beelden/bio.webp" alt="Bank in een park" width="1000" height="1500"></div>
+  <div>
+    <h2 class="kop" tabindex="-1">Biografie</h2>
+    <!-- Tekst goedgekeurd door Mathias. Alleen de eerste alinea is groter en vetter. -->
+    <p>Mathias Adant is een jonge muzikant op sopraansax, altsax en klarinet. Het repertoire gaat van jazz en klassiek tot blues en bigband.</p>
+    <p>Het begon allemaal met de altsax. Daarna kwamen ook de sopraansax en de klarinet erbij. Elk instrument heeft een eigen karakter: de altsax klinkt warm en vol, de sopraansax helder en zangerig, en de klarinet kan zowel zacht als speels zijn. Door te wisselen tussen de drie vindt Mathias voor elk stuk de juiste klank.</p>
+    <p>Mathias volgt les bij AMWMOL, bij Alex Steurs.</p>
+    <p>Samen spelen is een belangrijk deel van de muziek. Mathias speelt in de Koninklijke Harmonie Sint-Odrada en in Big Band Hakuna Matata. In de harmonie draait het om de volle klank van een grote groep blazers, waarin iedereen naar elkaar luistert. In de bigband staan swing, ritme en energie voorop.</p>
+    <p>Die afwisseling past bij Mathias: de ene keer een klassiek stuk met veel aandacht voor klank en detail, de andere keer jazz of blues met meer vrijheid.</p>
+    <p>Op Instagram, YouTube en Facebook kan je Mathias volgen. Heb je een vraag? <a href="#contact">Stuur een bericht.</a></p>
+  </div>
+</section></div>
+
+<!-- Vakken voor filmpjes, opnames en foto's liggen klaar in later/video-en-fotos.html -->
+<div data-pagina="video" hidden><section id="video"><div>
+  <h2 class="kop" tabindex="-1">Video</h2>
+  <p class="niks">Hier staat nog niks.</p>
+  <h2 class="kop" id="audio">Audio</h2>
+  <p class="niks">Hier staat nog niks.</p>
+</div></section></div>
+
+<div data-pagina="fotos" hidden><section id="fotos" class="vel" aria-label="Foto's">
+  <p class="niks">Hier staat nog niks.</p>
+</section></div>
+
+<div data-pagina="contact" hidden><section id="contact">
+  <div class="band"><div><h2 tabindex="-1">Contact</h2><div class="kader alt" style="--b:52%;--r:40deg"><img src="beelden/altsax.webp" alt=""></div></div></div>
+  <div class="vel"><form id="formulier">
+    <input id="f-voornaam" name="Voornaam" placeholder="Voornaam" aria-label="Voornaam" autocomplete="given-name" required>
+    <input id="f-achternaam" name="Achternaam" placeholder="Achternaam" aria-label="Achternaam" autocomplete="family-name" required>
+    <input id="f-email" name="E-mail" type="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email" required>
+    <input id="f-telefoon" name="Telefoon" type="tel" placeholder="Telefoon (niet verplicht)" aria-label="Telefoon, niet verplicht" autocomplete="tel">
+    <textarea class="breed" id="f-bericht" name="Bericht" placeholder="Typ hier je bericht..." aria-label="Je bericht" required></textarea>
+    <div class="breed stuur"><p id="melding" role="status">Je mailprogramma gaat open. Daar druk je op verzenden.</p><button>Verstuur</button></div>
+  </form></div>
+</section></div>
+</main>
+<footer>
+  <a id="mail"></a>
+  <div id="sociaal"></div>
+</footer>
+<button id="omhoog" aria-label="Naar boven"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l8-8 8 8"/></svg></button>
+
+<script>
+{
+// ===== HIER INVULLEN: verschijnt daarna vanzelf op de site =====
+const TELEFOON = '';   // bv. +32 ... (leeg = niet op de site)
+const EMAIL = 'mathi.adant@gmail.com';
+// Volledige links. '' = niet op de site.
+const SOCIAAL = { Instagram: 'https://www.instagram.com/mathias_adant', YouTube: 'https://www.youtube.com/@mathias_adant', Facebook: 'https://www.facebook.com/share/1KDbnN3Af8/' };
+// ===============================================================
+
+const $ = id => document.getElementById(id);
+
+const ICOON = {
+  Bel: '<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="vol" cx="17.2" cy="6.8" r="1.3"/>',
+  YouTube: '<path class="vol" fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 4v6l5-3z"/>',
+  Facebook: '<path class="vol" d="M13.5 22v-8.5h3l.5-3.6h-3.500V7.700c0-1 .4-1.700 1.800-1.700H17V2.800A22 22 0 0 0 14.500 2.700C12 2.700 10 4.200 10 7.200v2.700H7v3.600h3V22z"/>' };
+const knop = (naam, link) => { const a = document.createElement('a'); a.href = link; a.setAttribute('aria-label', naam); a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICOON[naam]}</svg>`; $('sociaal').append(a); };
+$('mail').href = 'mailto:' + EMAIL; $('mail').textContent = EMAIL;
+if (TELEFOON) knop('Bel', 'tel:' + TELEFOON.replace(/[^+\d]/g, ''));
+Object.keys(SOCIAAL).filter(n => SOCIAAL[n]).forEach(n => {
+  const e = document.createElement('a');
+  e.href = SOCIAAL[n]; e.setAttribute('aria-label', n); e.target = '_blank'; e.rel = 'noopener';
+  e.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICOON[n]}</svg>`; $('sociaal').append(e);
+});
+
+// b = breedte / hoogte. licht = [achtergrond, lichtvlekken]
+const INS = [
+  { id: 'sopraansax', naam: 'Sopraansax', b: .145, voor: [.40, 9, 1.12], uitleg: 'De sax zonder bocht, met een hoge en heldere klank.', licht: ['#3a2c20,#a88656 48%,#6d5840', '#f1d9a4', '#d9b56a'] },
+  { id: 'altsax', naam: 'Altsax', b: .439, voor: [.40, 4, 1], uitleg: 'In een bigband zit hij helemaal vooraan.', licht: ['#26130e,#8d4a2a 48%,#55301f', '#f2a65a', '#c8683a'] },
+  { id: 'klarinet', naam: 'Klarinet', b: .1125, voor: [.40, 10, 1.12], uitleg: 'In een harmonie speel je hem meestal met een hele groep.', licht: ['#3d4146,#a8a79f 46%,#66645f', '#e9e4d6', '#c3ab84'] },
+];
+const VLEKKEN = [[8, 18, 7], [22, 9, 4], [31, 30, 9], [47, 14, 6], [58, 33, 5], [66, 10, 9], [79, 26, 6], [90, 12, 8], [95, 40, 5], [14, 46, 5]];
+$('lichten').innerHTML = INS.map(i => `<div class="licht" style="background:${VLEKKEN.map(([x, y, r], n) => `radial-gradient(circle at ${x}% ${y}%,${i.licht[1 + n % 2]}${n % 3 ? '4d' : '73'} 0 ${r * .62}vmax,#0000 ${r * .74}vmax)`).join(',')},linear-gradient(100deg,${i.licht[0]})"></div>`).join('');
+$('drie').innerHTML = INS.map(i => `<div class="ins"><img src="beelden/${i.id}.webp" alt=""><img src="beelden/${i.id}-wazig.webp" alt=""></div>`).join('');
+$('kies').innerHTML = INS.map(i => `<button type="button">${i.naam}</button>`).join('');
+const els = [...document.querySelectorAll('.ins')], knoppen = [...$('kies').children], lichten = [...$('lichten').children];
+$('uitleg').innerHTML = INS.map(i => `<p>${i.uitleg}</p>`).join('');
+const teksten = [...$('uitleg').children], podium = $('podium'), N = INS.length;
+const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// plek = welk instrument vooraan staat. Tijdens het swipen is dat een kommagetal, zodat alles vloeiend meebeweegt.
+let plek = 1, doel = 1, beeld = 0;
+const meng = (a, b, t) => a + (b - a) * t;
+const afstand = k => { const d = (((k - plek + N / 2) % N) + N) % N - N / 2; return d; };   // -1 links, 0 vooraan, 1 rechts
+function zet() {
+  const w = podium.clientWidth; if (!w) return;
+  const smal = w <= 820, vlak = smal ? w : w * .5, bn = $('kies').clientWidth, bu = $('uitleg').clientWidth;
+  INS.forEach((i, k) => {
+    const d = afstand(k), a = Math.abs(d), t = Math.min(a, 1), uit = Math.max(0, a - 1) * 2, el = els[k], h = el.clientHeight;
+    const vs = smal ? 1 : i.voor[2];
+    const voor = [smal ? .5 : .56, i.voor[1], vs, vs > 1 ? .085 : .03];
+    const achter = d < 0 ? [smal ? .14 : .17, -7, .74, -.06] : [smal ? .88 : .86, 8, .62, -.1];
+    const [x0, r, s, y] = voor.map((v, n) => meng(v, achter[n], t));
+    const x = x0 + Math.sign(d) * uit * .2;
+    el.style.transform = `translate(${(vlak * x - h * i.b / 2).toFixed(1)}px,${(h * y).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+    el.style.opacity = 1 - uit;
+    el.style.zIndex = a < .5 ? 2 : 1;
+    el.children[0].style.opacity = Math.max(0, 1 - t * 1.25);
+    el.children[1].style.opacity = Math.min(.85, t * 1.5);
+    lichten[k].style.opacity = 1 - t;
+    knoppen[k].style.transform = `translateX(calc(-50% + ${(d * bn * .34).toFixed(1)}px)) scale(${(1 - t * .16).toFixed(3)})`;
+    knoppen[k].style.opacity = (1 - t * .3) * (1 - uit);
+    knoppen[k].setAttribute('aria-pressed', a < .5);
+    teksten[k].style.transform = `translateX(${(d * bu * .7).toFixed(1)}px)`;
+    teksten[k].style.opacity = Math.max(0, 1 - a * 1.6);
+    teksten[k].setAttribute('aria-hidden', a >= .5);
+  });
+}
+function glij() {
+  plek += (doel - plek) * .16;
+  if (Math.abs(doel - plek) < .002) { plek = doel = ((Math.round(doel) % N) + N) % N; beeld = 0; } else beeld = requestAnimationFrame(glij);
+  zet();
+}
+function naar(p) { doel = p; if (stil) { plek = doel = ((p % N) + N) % N; zet(); } else if (!beeld) beeld = requestAnimationFrame(glij); }
+
+let sleep = null, netGesleept = false;
+podium.addEventListener('pointerdown', e => {
+  netGesleept = false;
+  if (!e.isPrimary || e.button) return;
+  sleep = { id: e.pointerId, x: e.clientX, y: e.clientY, start: plek, lx: e.clientX, lt: e.timeStamp, v: 0, bezig: false };
+});
+podium.addEventListener('pointermove', e => {
+  if (!sleep || e.pointerId !== sleep.id) return;
+  const dx = e.clientX - sleep.x;
+  if (!sleep.bezig) {
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - sleep.y)) return;
+    sleep.bezig = netGesleept = true; sleep.x = e.clientX; sleep.start = plek;
+    cancelAnimationFrame(beeld); beeld = 0;
+    podium.setPointerCapture(e.pointerId); podium.classList.add('sleept');
+    return;
+  }
+  const dt = Math.max(1, e.timeStamp - sleep.lt);
+  sleep.v = sleep.v * .6 + (e.clientX - sleep.lx) / dt * .4; sleep.lx = e.clientX; sleep.lt = e.timeStamp;
+  plek = sleep.start - Math.max(-1, Math.min(1, dx / Math.min(podium.clientWidth * .55, 420)));
+  zet();
+});
+function los(e) {
+  if (!sleep || e.pointerId !== sleep.id) return;
+  const { bezig, start, v, lt } = sleep; sleep = null; podium.classList.remove('sleept');
+  if (!bezig) return;
+  const snel = e.type === 'pointerup' && e.timeStamp - lt < 80 && Math.abs(v) > .35;
+  const begin = Math.round(start), p = snel ? (v < 0 ? Math.floor(plek) + 1 : Math.ceil(plek) - 1) : Math.round(plek);
+  naar(Math.max(begin - 1, Math.min(begin + 1, p)));
+}
+podium.addEventListener('pointerup', los);
+podium.addEventListener('pointercancel', los);
+podium.addEventListener('dragstart', e => e.preventDefault());
+podium.addEventListener('click', e => { if (netGesleept) { e.stopPropagation(); netGesleept = false; } }, true);
+knoppen.forEach((b, k) => b.addEventListener('click', () => naar(plek + afstand(k))));
+$('kies').addEventListener('keydown', e => {
+  const r = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!r) return;
+  e.preventDefault(); const p = Math.round(doel) + r; naar(p); knoppen[((p % N) + N) % N].focus({ preventScroll: true });
+});
+new ResizeObserver(zet).observe(podium);
+zet();
+
+// Elke pagina zit in dit ene bestand; het menu toont er telkens een.
+const TITEL = { home: 'Mathias Adant', bio: 'Bio | Mathias Adant', instrumenten: 'Instrumenten | Mathias Adant', video: 'Video | Mathias Adant', fotos: "Foto's | Mathias Adant", contact: 'Contact | Mathias Adant' };
+function toon(eerste) {
+  const naam = TITEL[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+  document.querySelectorAll('[data-pagina]').forEach(p => p.hidden = p.dataset.pagina !== naam);
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + naam ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = TITEL[naam];
+  $('paginatitel').textContent = KOP[naam]; $('paginatitel').style.setProperty('--n', Math.max(KOP[naam].length, 8));
+  scrollTo(0, 0);
+  if (eerste !== true) document.querySelector(`[data-pagina=${naam}] h2`)?.focus({ preventScroll: true });
+}
+const KOP = { home: '', bio: 'Biografie', instrumenten: 'Instrumenten', video: 'Video', fotos: "Foto's", contact: 'Contact' };
+function menu(open) {
+  document.body.classList.toggle('open', open);
+  $('menuknop').setAttribute('aria-expanded', open);
+  $('menuknop').setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu');
+}
+$('menuknop').addEventListener('click', () => menu(!document.body.classList.contains('open')));
+$('menu').addEventListener('click', e => e.target.closest('a') && menu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('open')) { menu(false); $('menuknop').focus(); } });
+addEventListener('scroll', () => $('omhoog').classList.toggle('zichtbaar', scrollY > 250), { passive: true });
+$('omhoog').addEventListener('click', () => scrollTo({ top: 0, behavior: stil ? 'auto' : 'smooth' }));
+addEventListener('hashchange', toon);
+toon(true);
+
+$('formulier').addEventListener('submit', e => {
+  e.preventDefault();
+  const tekst = [...new FormData(e.target)].filter(v => v[1]).map(v => v.join(': ')).join('\n');
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Vraag via de website')}&body=${encodeURIComponent(tekst)}`;
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Uitleg voor wie aan deze site verder werkt
+
+## Werkwijze
+- Praat Nederlands met Mathias, kort en eenvoudig.
+- Maak eerst een voorbeeld: `python3 maak-voorbeeld.py` geeft `voorbeeld.html`. Toon dat aan Mathias.
+- `main` is de online site. Zet er alleen iets op na een duidelijke ja van Mathias, ook bij kleine wijzigingen. Werk dat nog niet goedgekeurd is, komt op een aparte branch.
+- Deze repository is openbaar. Zet er geen persoonlijke gegevens, wachtwoorden of sleutels in.
+- Verzin geen feiten, namen of contactgegevens. Vraag het aan Mathias.
+- Dit project staat los van andere websites. Neem daar niets uit over en verander er niets aan.
+
+## Keuzes
+- Een HTML-bestand zonder framework: snel, gratis en makkelijk aan te passen. Alle pagina's zitten erin en wisselen via het menu. Lettertypes staan in de repository.
+- Letters: naam en instrumentnamen in Syne, tekst in Figtree, menu in Raleway met hoofdletters, paginatitels in Italiana (gsm), Bodoni Moda en Playfair Display.
+- Home: brede foto met naam, instrumenten en stijlen. Onderaan elke pagina alleen het e-mailadres en ronde knopjes voor sociale media.
+- Op gsm is het menu een ronde knop en staat de paginatitel in de balk.
+- Instrumenten: kiezen kan met swipen, slepen, knoppen en pijltjestoetsen.
+- Stijlen: jazz, klassiek, blues en bigband.
+- De biotekst is goedgekeurd. Verander er niets aan zonder vraag van Mathias. Schrijf "Mathias", niet "hij" of "zij".
+- Het formulier opent het mailprogramma van de bezoeker. Er is geen server en er wordt niets bewaard.
+- Het i-knopje op Instrumenten toont wie de foto's maakte. Vervangt een eigen foto een parkfoto, haal dan de vermelding van die parkfoto weg, hier en in de README. De makers van de instrumentfoto's blijven staan zolang die beelden gebruikt worden.
+- Op de pagina Foto's komen alleen eigen foto's, geen foto's van instrumenten.
+
+## Nog aan te vullen
+- Home: brede eigen foto (nu een tijdelijke parkfoto).
+- Bio: staande eigen foto (nu een tijdelijke parkfoto).
+- Video, Audio en Foto's: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.
