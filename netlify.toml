@@ -1,0 +1,4 @@
+# Netlify zet alleen de map docs online. Er is geen build nodig.
+[build]
+  publish = "docs"
+  command = ""
