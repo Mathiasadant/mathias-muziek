@@ -28,5 +28,6 @@
 
 ## Nog aan te vullen
 - Home: brede eigen foto (nu een tijdelijke parkfoto).
+- Logootje in het tabblad: bewust leeg. Later komt er een eigen foto van Mathias met een instrument.
 - Bio: staande eigen foto (nu een tijdelijke parkfoto).
 - Video, Audio en Foto's: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.
