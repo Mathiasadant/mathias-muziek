@@ -22,4 +22,6 @@ Bewerkt: uitgesneden, verkleind en deels wazig gemaakt. De bewerkte beelden vall
 Wat Mathias nog moet aanvullen, staat in `CLAUDE.md` bij "Nog aan te vullen". Telefoon, e-mail en links naar sociale media vul je in onderaan `docs/index.html`, bij `HIER INVULLEN`.
 
 ## Online
+Adres: https://mathiasadant.github.io/mathias-muziek/
+
 De map `docs/` op de branch `main` staat online via GitHub Pages. Deze repository is openbaar: zet er niets in dat niet iedereen mag zien.
