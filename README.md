@@ -7,7 +7,7 @@ Doel: tonen wie Mathias is als muzikant: instrumenten, stijlen en groepen, met l
 - `docs/index.html`: de hele site (alle pagina's, stijl en code)
 - `later/`: vakken voor filmpjes, opnames en foto's, klaar om te vullen
 - `docs/beelden/`: twee tijdelijke parkfoto's en de drie instrumenten, telkens scherp en wazig
-- `docs/fonts/`: lettertypes, met licentie: Syne (naam en instrumentnamen), Figtree (tekst), Raleway (menu), Italiana, Bodoni Moda en Playfair Display (paginatitels)
+- `docs/fonts/`: lettertypes, met licentie: Syne (naam en instrumentnamen), Figtree (tekst), Raleway (menu), Italiana (paginatitels)
 - `maak-voorbeeld.py`: maakt `voorbeeld.html`, een bestand om te openen in de browser
 
 ## Beelden

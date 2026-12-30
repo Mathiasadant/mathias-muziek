@@ -10,8 +10,6 @@
 <style>
 @font-face{font-family:Syne;src:url(fonts/syne.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:Playfair;src:url(fonts/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Italiana;src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Raleway;src:url(fonts/raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -62,7 +60,7 @@ h1{font:700 clamp(56px,7.4vw,124px)/.95 Syne,system-ui,sans-serif;letter-spacing
 #bio{display:grid;grid-template-columns:minmax(0,439fr) minmax(0,464fr);gap:20px;padding:23px 31px 57px 26px}
 .leeg{display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(circle at 74% 20%,#e6d3ab 0 7%,#0000 8%),radial-gradient(circle at 28% 34%,#c6a878 0 11%,#0000 12%),radial-gradient(circle at 60% 48%,#b3946766 0 15%,#0000 16%),linear-gradient(160deg,#a99679,#4a4038)}
 .staand{position:relative;aspect-ratio:439/771}.staand img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.kop{font:500 clamp(52px,6.2vw,76px)/1.05 Bodoni,Didot,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 28;letter-spacing:-.02em}
+.kop,.band h2{font:400 clamp(50px,6.2vw,76px)/1.05 Italiana,Georgia,serif;text-transform:uppercase}
 #bio .kop{text-align:center;margin:4px 0 30px}
 #bio p{font-size:18px;margin-bottom:18px}#bio p:first-of-type{font-size:22px;line-height:1.4;font-weight:500}
 .niks{font-size:20px;padding:6px 0 30px}#fotos .niks{text-align:center;padding:90px 20px}
@@ -92,7 +90,7 @@ figcaption{font-size:16px;line-height:1.4;padding-top:10px}
 /* Contact */
 .band{background:var(--blauw);color:#fff}
 .band>div{max-width:980px;margin:auto;padding:32px 34px 43px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,428px);align-items:center;gap:24px}
-.band h2{font:400 clamp(52px,5.6vw,74px)/1.1 Playfair,Georgia,serif;text-align:center}
+.band h2{text-align:center}
 .band .kader{aspect-ratio:3/2;border:2px solid #000}
 #contact .vel{padding:18px 19px 22px 22px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;background:var(--midden);border:2px solid #e6e6e6;padding:58px 60px 40px}
@@ -126,7 +124,7 @@ footer a{overflow-wrap:anywhere}
  #uitleg{margin-top:12px;height:3em}
  nav div{padding:0 12px;gap:clamp(10px,3.6vw,30px)}
 }
-@media(max-width:820px){.band h2{font-size:clamp(38px,6.2vw,56px)}}
+@media(max-width:820px){.band h2{font-size:clamp(28px,10.5vw - 38px,50px)}}
 @media(max-width:640px){
  header{height:78px;display:flex;align-items:center;justify-content:flex-end;padding-right:max(9vw,20px)}
  #paginatitel{display:block;position:absolute;left:18px;bottom:12px;font:400 min(54px,calc((100vw - 112px)/var(--n)*1.58))/1 Italiana,Georgia,serif;text-transform:uppercase;white-space:nowrap}

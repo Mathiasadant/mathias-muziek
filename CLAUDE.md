@@ -10,7 +10,7 @@
 
 ## Keuzes
 - Een HTML-bestand zonder framework: snel, gratis en makkelijk aan te passen. Alle pagina's zitten erin en wisselen via het menu. Lettertypes staan in de repository.
-- Letters: naam en instrumentnamen in Syne, tekst in Figtree, menu in Raleway met hoofdletters, paginatitels in Italiana (gsm), Bodoni Moda en Playfair Display.
+- Letters: naam en instrumentnamen in Syne, tekst in Figtree, menu in Raleway met hoofdletters, alle paginatitels in Italiana met hoofdletters, overal hetzelfde (gsm, tablet en computer).
 - Home: brede foto met naam, instrumenten en stijlen. Onderaan elke pagina alleen het e-mailadres en ronde knopjes voor sociale media.
 - Op computer en tablet staat het menu in het midden. Op gsm is het een ronde knop en staat de paginatitel in de balk.
 - Instrumenten: elk instrument staat altijd volledig in beeld, ook onderaan. Kiezen kan met swipen, slepen, knoppen en pijltjestoetsen.
