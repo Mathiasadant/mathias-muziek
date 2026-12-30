@@ -20,6 +20,12 @@
 - Het i-knopje op Instrumenten toont wie de foto's maakte. Vervangt een eigen foto een parkfoto, haal dan de vermelding van die parkfoto weg, hier en in de README. De makers van de instrumentfoto's blijven staan zolang die beelden gebruikt worden.
 - Op de pagina Foto's komen alleen eigen foto's, geen foto's van instrumenten.
 
+## Online
+- https://mathiasadant.be, via Netlify (gratis), gekoppeld aan `main`. Instellingen staan in `netlify.toml`. GitHub Pages wordt niet gebruikt: dat bleef hangen.
+- De naam staat bij OVH, met de DNS daar: `@` A `75.2.60.5` en `www` CNAME `mathiasadant.netlify.app`.
+- Gratis heeft Netlify een maandlimiet, en elke keer online zetten telt mee. Bundel daarom wijzigingen.
+- Kijk na elke wijziging op het echte adres of alles werkt.
+
 ## Nog aan te vullen
 - Home: brede eigen foto (nu een tijdelijke parkfoto).
 - Bio: staande eigen foto (nu een tijdelijke parkfoto).
