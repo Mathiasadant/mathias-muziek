@@ -12,8 +12,8 @@
 - Een HTML-bestand zonder framework: snel, gratis en makkelijk aan te passen. Alle pagina's zitten erin en wisselen via het menu. Lettertypes staan in de repository.
 - Letters: naam en instrumentnamen in Syne, tekst in Figtree, menu in Raleway met hoofdletters, paginatitels in Italiana (gsm), Bodoni Moda en Playfair Display.
 - Home: brede foto met naam, instrumenten en stijlen. Onderaan elke pagina alleen het e-mailadres en ronde knopjes voor sociale media.
-- Op gsm is het menu een ronde knop en staat de paginatitel in de balk.
-- Instrumenten: kiezen kan met swipen, slepen, knoppen en pijltjestoetsen.
+- Op computer en tablet staat het menu in het midden. Op gsm is het een ronde knop en staat de paginatitel in de balk.
+- Instrumenten: elk instrument staat altijd volledig in beeld, ook onderaan. Kiezen kan met swipen, slepen, knoppen en pijltjestoetsen.
 - Stijlen: jazz, klassiek, blues en bigband.
 - De biotekst is goedgekeurd. Verander er niets aan zonder vraag van Mathias. Schrijf "Mathias", niet "hij" of "zij".
 - Het formulier opent het mailprogramma van de bezoeker. Er is geen server en er wordt niets bewaard.
