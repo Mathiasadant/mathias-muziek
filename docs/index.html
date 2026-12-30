@@ -2,16 +2,9 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>Mathias Adant | Sopraansax, altsax en klarinet</title>
+<title>Mathias Adant</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mathias Adant, jonge muzikant op sopraansax, altsax en klarinet. Speelt in de Koninklijke Harmonie Sint-Odrada en in Big Band Hakuna Matata.">
-<link rel="canonical" href="https://mathiasadant.be/">
-<meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><meta property="og:site_name" content="Mathias Adant">
-<meta property="og:title" content="Mathias Adant | Sopraansax, altsax en klarinet"><meta property="og:url" content="https://mathiasadant.be/">
-<meta property="og:description" content="Jonge muzikant op sopraansax, altsax en klarinet. Jazz, klassiek, blues en bigband.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://mathiasadant.be/#site","name":"Mathias Adant","alternateName":"mathiasadant.be","url":"https://mathiasadant.be/","inLanguage":"nl-BE","about":{"@id":"https://mathiasadant.be/#mathias"}},
-{"@type":"Person","@id":"https://mathiasadant.be/#mathias","name":"Mathias Adant","url":"https://mathiasadant.be/","description":"Muzikant op sopraansax, altsax en klarinet","sameAs":["https://www.instagram.com/mathias_adant","https://www.youtube.com/@mathias_adant","https://www.facebook.com/share/1KDbnN3Af8/"]}]}</script>
 <meta name="theme-color" content="#1f1f1f">
 <link rel="icon" href="data:,"><!-- bewust leeg: later komt hier een eigen foto -->
 <style>
@@ -350,7 +343,7 @@ new ResizeObserver(zet).observe(podium);
 zet();
 
 // Elke pagina zit in dit ene bestand; het menu toont er telkens een.
-const TITEL = { home: 'Mathias Adant | Sopraansax, altsax en klarinet', bio: 'Bio | Mathias Adant', instrumenten: 'Instrumenten | Mathias Adant', video: 'Video | Mathias Adant', fotos: "Foto's | Mathias Adant", contact: 'Contact | Mathias Adant' };
+const TITEL = { home: 'Mathias Adant', bio: 'Bio | Mathias Adant', instrumenten: 'Instrumenten | Mathias Adant', video: 'Video | Mathias Adant', fotos: "Foto's | Mathias Adant", contact: 'Contact | Mathias Adant' };
 function toon(eerste) {
   const naam = TITEL[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
   document.querySelectorAll('[data-pagina]').forEach(p => p.hidden = p.dataset.pagina !== naam);
