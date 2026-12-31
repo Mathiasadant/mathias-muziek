@@ -86,7 +86,8 @@ figcaption{font-size:16px;line-height:1.4;padding-top:10px}
 .klar{background:radial-gradient(circle at 78% 26%,#e9e4d666 0 9%,#0000 11%),radial-gradient(circle at 16% 66%,#c3ab8455 0 13%,#0000 15%),linear-gradient(100deg,#3d4146,#a8a79f 46%,#66645f)}
 /* Foto's */
 #fotos{background:#fff;padding:40px 36px 48px}
-.duo{display:flex;justify-content:center;gap:28px}.duo img{display:block;height:min(271px,calc((100vw - 122px)/3.18));width:auto}
+.duo{display:flex;justify-content:center;gap:28px}.duo img{display:block;height:min(289px,29.5vw);width:auto}
+.duo+.duo{margin-top:28px}
 .duo figcaption{padding-top:8px;text-align:center;font:400 24px/1.2 Italiana,Georgia,serif}
 .rij{display:flex;gap:28px 22px}.rij+.rij{margin-top:22px}
 .rij figure{flex:var(--f) 1 0}
@@ -205,9 +206,10 @@ footer a{overflow-wrap:anywhere}
 </div></section></div>
 
 <div data-pagina="fotos" hidden><section id="fotos" class="vel" aria-label="Foto's">
-  <div class="duo"><figure><img src="beelden/mathias-altsax.webp" alt="Mathias lacht vanachter een altsax" width="1000" height="1000" loading="lazy"><figcaption>2025</figcaption></figure>
-    <figure><img src="beelden/mathias-pilaren.webp" alt="Mathias leunt met een altsax tegen een hoge betonnen pilaar" width="800" height="1201" loading="lazy"><figcaption>2027</figcaption></figure>
+  <!-- Nieuwste jaar bovenaan, elk jaar op een eigen rij -->
+  <div class="duo"><figure><img src="beelden/mathias-pilaren.webp" alt="Mathias leunt met een altsax tegen een hoge betonnen pilaar" width="800" height="1201" loading="lazy"><figcaption>2027</figcaption></figure>
     <figure><img src="beelden/mathias-denkend.webp" alt="Mathias kijkt naar beneden, met een altsax om de hals" width="1300" height="866" loading="lazy"><figcaption>2027</figcaption></figure></div>
+  <div class="duo"><figure><img src="beelden/mathias-altsax.webp" alt="Mathias lacht vanachter een altsax" width="1000" height="1000" loading="lazy"><figcaption>2025</figcaption></figure></div>
 </section></div>
 
 <div data-pagina="contact" hidden><section id="contact">
