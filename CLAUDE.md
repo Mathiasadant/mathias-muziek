@@ -25,6 +25,7 @@
 - De naam staat bij OVH, met de DNS daar: `@` A `75.2.60.5` en `www` CNAME `mathiasadant.netlify.app`.
 - Gratis heeft Netlify een maandlimiet, en elke keer online zetten telt mee. Bundel daarom wijzigingen.
 - Kijk na elke wijziging op het echte adres of alles werkt.
+- De regel `google-site-verification` in `docs/index.html` bewijst aan Google dat de site van Mathias is. Laat ze staan. Verder niets voor Google doen zonder vraag van Mathias.
 
 ## Nog aan te vullen
 - Home, Bio en Contact: eigen foto's van Mathias (`mathias-home`, `mathias-bio`, `mathias-contact`), gekozen uit een reeks van 20. Geen jaartal eronder.
