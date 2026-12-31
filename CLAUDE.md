@@ -13,7 +13,7 @@
 - Letters: naam en instrumentnamen in Syne, tekst in Figtree, menu in Raleway met hoofdletters, alle paginatitels in Italiana met hoofdletters, overal hetzelfde (gsm, tablet en computer).
 - Home: brede foto met naam, instrumenten en stijlen. Onderaan elke pagina alleen het e-mailadres en ronde knopjes voor sociale media.
 - Op computer en tablet staat het menu in het midden. Op gsm is het een ronde knop en staat de paginatitel in de balk.
-- Instrumenten: elk instrument staat altijd volledig in beeld, ook onderaan. Kiezen kan met swipen, slepen, knoppen en pijltjestoetsen.
+- Instrumenten: elk instrument staat altijd volledig in beeld, ook onderaan. Kiezen kan met swipen, slepen, knoppen en pijltjestoetsen. Rustige blauwe achtergrond zoals bij Contact, zonder lichtbollen, en een zachte beweging.
 - Stijlen: jazz, klassiek, blues en bigband.
 - De biotekst is goedgekeurd. Verander er niets aan zonder vraag van Mathias. Schrijf "Mathias", niet "hij" of "zij".
 - Het formulier opent het mailprogramma van de bezoeker. Er is geen server en er wordt niets bewaard.
@@ -29,5 +29,5 @@
 ## Nog aan te vullen
 - Home, Bio en Contact: eigen foto's van Mathias (`mathias-home`, `mathias-bio`, `mathias-contact`), gekozen uit een reeks van 20. Geen jaartal eronder.
 - Logootje in het tabblad: bewust leeg. Later komt er een eigen foto van Mathias met een instrument.
-- Foto's: één eigen foto met "2025" eronder. Foto's staan even groot als de staande foto's op de fotopagina van Spencer Rubin (computer 289 px hoog, gsm 72% van de breedte), op vraag van Mathias. Nieuwe foto's komen erbij in `docs/index.html`, verkleind en zonder verborgen gegevens zoals de locatie.
+- Foto's: drie eigen foto's, met "2025", "2027" en "2027" eronder. Foto's staan even groot als de staande foto's op de fotopagina van Spencer Rubin (daar 289 px hoog, hier 271 px zodat er drie naast elkaar passen, gsm 72% van de breedte), op vraag van Mathias. Nieuwe foto's komen erbij in `docs/index.html`, verkleind en zonder verborgen gegevens zoals de locatie.
 - Video en Audio: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.

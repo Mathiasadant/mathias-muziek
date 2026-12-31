@@ -39,10 +39,8 @@ nav a:hover,nav a[aria-current]{color:var(--zand)}
 .titel p{border-top:2px solid #fff;margin-top:clamp(12px,1.6vw,26px);padding-top:clamp(8px,1vw,16px);font-size:clamp(16px,1.9vw,30px);line-height:1.3}
 .titel span{display:block;font-size:.82em;opacity:.9}
 
-/* Het podium: het gekozen instrument is scherp, de andere staan wazig achteraan */
-#podium{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:600px;max-height:1000px;overflow:hidden;color:#fff;background:#6f5d49}
-.licht{position:absolute;inset:0;opacity:0}
-.schaduw{position:absolute;inset:0;background:linear-gradient(90deg,#0000 30%,#1f1f1f80 75%),linear-gradient(0deg,#1f1f1fb0,#0000 32%)}
+/* Het podium: het gekozen instrument is scherp, de andere staan rustig en vaag ernaast */
+#podium{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:600px;max-height:1000px;overflow:hidden;color:#fff;background:radial-gradient(circle at 28% 45%,#596079,var(--blauw) 60%)}
 #podium{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#podium.sleept,#podium.sleept button{cursor:grabbing}
 .ins{position:absolute;left:0;top:0;height:88%;transform-origin:50% 50%;will-change:transform}
 .ins img{display:block;height:100%;width:auto;pointer-events:none}
@@ -87,7 +85,7 @@ figcaption{font-size:16px;line-height:1.4;padding-top:10px}
 .klar{background:radial-gradient(circle at 78% 26%,#e9e4d666 0 9%,#0000 11%),radial-gradient(circle at 16% 66%,#c3ab8455 0 13%,#0000 15%),linear-gradient(100deg,#3d4146,#a8a79f 46%,#66645f)}
 /* Foto's */
 #fotos{background:#fff;padding:40px 36px 48px}
-.duo{display:flex;justify-content:center;gap:28px}.duo img{display:block;height:min(289px,29.5vw);width:auto}
+.duo{display:flex;justify-content:center;gap:28px}.duo img{display:block;height:min(271px,calc((100vw - 122px)/3.18));width:auto}
 .duo figcaption{padding-top:8px;text-align:center;font:400 24px/1.2 Italiana,Georgia,serif}
 .rij{display:flex;gap:28px 22px}.rij+.rij{margin-top:22px}
 .rij figure{flex:var(--f) 1 0}
@@ -121,8 +119,8 @@ footer{color:#fff;text-align:center;padding:10px 20px 48px;display:grid;gap:10px
 footer a{overflow-wrap:anywhere}
 @media(max-width:820px){
  #podium{max-height:none;min-height:540px}
- .schaduw{background:linear-gradient(0deg,#1f1f1ff2 12%,#1f1f1fb8 38%,#0000 62%)}
  .ins{height:74%}
+ #podium{background:radial-gradient(circle at 50% 38%,#596079,var(--blauw) 65%)}
  .naam{left:20px;right:20px;width:auto;top:auto;bottom:22px;transform:none}
  #opening{height:auto;min-height:0;aspect-ratio:900/575}h1{font-size:clamp(38px,12vw,96px)}.titel{right:6vw;top:60%}
  .kies button{font-size:clamp(17px,4.9vw,28px)}
@@ -174,9 +172,7 @@ footer a{overflow-wrap:anywhere}
 <div data-pagina="instrumenten" hidden>
 <details id="bronnen"><summary aria-label="Wie maakte de foto's?">i</summary><small>De instrumenten zijn voorbeeldfoto's: Yamaha Corporation, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg">sopraansax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.png">altsax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Clarinet_YCL-457II-22.png">klarinet</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Bewerkt: uitgesneden, verkleind en deels wazig gemaakt.</small></details>
 <section id="podium" aria-label="De instrumenten">
-  <div id="lichten"></div>
   <div id="drie" aria-hidden="true"></div>
-  <div class="schaduw"></div>
   <div class="naam">
     <div class="kies" id="kies" role="group" aria-label="Kies een instrument"></div>
     <div id="uitleg"></div>
@@ -208,7 +204,9 @@ footer a{overflow-wrap:anywhere}
 </div></section></div>
 
 <div data-pagina="fotos" hidden><section id="fotos" class="vel" aria-label="Foto's">
-  <div class="duo"><figure><img src="beelden/mathias-altsax.webp" alt="Mathias lacht vanachter een altsax" width="1000" height="1000" loading="lazy"><figcaption>2025</figcaption></figure></div>
+  <div class="duo"><figure><img src="beelden/mathias-altsax.webp" alt="Mathias lacht vanachter een altsax" width="1000" height="1000" loading="lazy"><figcaption>2025</figcaption></figure>
+    <figure><img src="beelden/mathias-pilaren.webp" alt="Mathias leunt met een altsax tegen een hoge betonnen pilaar" width="800" height="1201" loading="lazy"><figcaption>2027</figcaption></figure>
+    <figure><img src="beelden/mathias-denkend.webp" alt="Mathias kijkt naar beneden, met een altsax om de hals" width="1300" height="866" loading="lazy"><figcaption>2027</figcaption></figure></div>
 </section></div>
 
 <div data-pagina="contact" hidden><section id="contact">
@@ -254,17 +252,15 @@ Object.keys(SOCIAAL).filter(n => SOCIAAL[n]).forEach(n => {
   e.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICOON[n]}</svg>`; $('sociaal').append(e);
 });
 
-// b = breedte / hoogte. licht = [achtergrond, lichtvlekken]
+// b = breedte / hoogte.
 const INS = [
-  { id: 'sopraansax', naam: 'Sopraansax', b: .145, voor: [.40, 9], uitleg: 'De sax zonder bocht, met een hoge en heldere klank.', licht: ['#3a2c20,#a88656 48%,#6d5840', '#f1d9a4', '#d9b56a'] },
-  { id: 'altsax', naam: 'Altsax', b: .439, voor: [.40, 4], uitleg: 'In een bigband zit hij helemaal vooraan.', licht: ['#26130e,#8d4a2a 48%,#55301f', '#f2a65a', '#c8683a'] },
-  { id: 'klarinet', naam: 'Klarinet', b: .1125, voor: [.40, 10], uitleg: 'In een harmonie speel je hem meestal met een hele groep.', licht: ['#3d4146,#a8a79f 46%,#66645f', '#e9e4d6', '#c3ab84'] },
+  { id: 'sopraansax', naam: 'Sopraansax', b: .145, voor: [.40, 9], uitleg: 'De sax zonder bocht, met een hoge en heldere klank.' },
+  { id: 'altsax', naam: 'Altsax', b: .439, voor: [.40, 4], uitleg: 'In een bigband zit hij helemaal vooraan.' },
+  { id: 'klarinet', naam: 'Klarinet', b: .1125, voor: [.40, 10], uitleg: 'In een harmonie speel je hem meestal met een hele groep.' },
 ];
-const VLEKKEN = [[8, 18, 7], [22, 9, 4], [31, 30, 9], [47, 14, 6], [58, 33, 5], [66, 10, 9], [79, 26, 6], [90, 12, 8], [95, 40, 5], [14, 46, 5]];
-$('lichten').innerHTML = INS.map(i => `<div class="licht" style="background:${VLEKKEN.map(([x, y, r], n) => `radial-gradient(circle at ${x}% ${y}%,${i.licht[1 + n % 2]}${n % 3 ? '4d' : '73'} 0 ${r * .62}vmax,#0000 ${r * .74}vmax)`).join(',')},linear-gradient(100deg,${i.licht[0]})"></div>`).join('');
 $('drie').innerHTML = INS.map(i => `<div class="ins"><img src="beelden/${i.id}.webp" alt=""><img src="beelden/${i.id}-wazig.webp" alt=""></div>`).join('');
 $('kies').innerHTML = INS.map(i => `<button type="button">${i.naam}</button>`).join('');
-const els = [...document.querySelectorAll('.ins')], knoppen = [...$('kies').children], lichten = [...$('lichten').children];
+const els = [...document.querySelectorAll('.ins')], knoppen = [...$('kies').children];
 $('uitleg').innerHTML = INS.map(i => `<p>${i.uitleg}</p>`).join('');
 const teksten = [...$('uitleg').children], podium = $('podium'), N = INS.length;
 const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -278,16 +274,15 @@ function zet() {
   const smal = w <= 820, vlak = smal ? w : w * .5, bn = $('kies').clientWidth, bu = $('uitleg').clientWidth;
   INS.forEach((i, k) => {
     const d = afstand(k), a = Math.abs(d), t = Math.min(a, 1), uit = Math.max(0, a - 1) * 2, el = els[k], h = el.clientHeight;
-    const voor = [smal ? .5 : .56, i.voor[1], 1, smal ? .03 : .06];
-    const achter = d < 0 ? [smal ? .14 : .17, -7, .74, -.06] : [smal ? .88 : .86, 8, .62, -.1];
+    const voor = [smal ? .5 : .56, i.voor[1] / 2, 1, smal ? .03 : .06];
+    const achter = d < 0 ? [smal ? .14 : .17, 0, .66, 0] : [smal ? .86 : .88, 0, .66, 0];
     const [x0, r, s, y] = voor.map((v, n) => meng(v, achter[n], t));
     const x = x0 + Math.sign(d) * uit * .2;
     el.style.transform = `translate(${(vlak * x - h * i.b / 2).toFixed(1)}px,${(h * y).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
     el.style.opacity = 1 - uit;
     el.style.zIndex = a < .5 ? 2 : 1;
     el.children[0].style.opacity = Math.max(0, 1 - t * 1.25);
-    el.children[1].style.opacity = Math.min(.85, t * 1.5);
-    lichten[k].style.opacity = 1 - t;
+    el.children[1].style.opacity = Math.min(.4, t * .7);
     knoppen[k].style.transform = `translateX(calc(-50% + ${(d * bn * .34).toFixed(1)}px)) scale(${(1 - t * .16).toFixed(3)})`;
     knoppen[k].style.opacity = (1 - t * .3) * (1 - uit);
     knoppen[k].setAttribute('aria-pressed', a < .5);
@@ -297,7 +292,7 @@ function zet() {
   });
 }
 function glij() {
-  plek += (doel - plek) * .16;
+  plek += (doel - plek) * .09;
   if (Math.abs(doel - plek) < .002) { plek = doel = ((Math.round(doel) % N) + N) % N; beeld = 0; } else beeld = requestAnimationFrame(glij);
   zet();
 }
