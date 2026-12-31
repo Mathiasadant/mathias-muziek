@@ -30,4 +30,5 @@
 - Home: brede eigen foto (nu een tijdelijke parkfoto).
 - Logootje in het tabblad: bewust leeg. Later komt er een eigen foto van Mathias met een instrument.
 - Bio: staande eigen foto (nu een tijdelijke parkfoto).
-- Video, Audio en Foto's: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.
+- Foto's: één eigen foto met "2025" eronder. Foto's staan even groot als de staande foto's op de fotopagina van Spencer Rubin (computer 289 px hoog, gsm 72% van de breedte), op vraag van Mathias. Nieuwe foto's komen erbij in `docs/index.html`, verkleind en zonder verborgen gegevens zoals de locatie.
+- Video en Audio: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.

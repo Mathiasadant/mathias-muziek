@@ -63,7 +63,7 @@ h1{font:700 clamp(56px,7.4vw,124px)/.95 Syne,system-ui,sans-serif;letter-spacing
 .kop,.band h2{font:400 clamp(50px,6.2vw,76px)/1.05 Italiana,Georgia,serif;text-transform:uppercase}
 #bio .kop{text-align:center;margin:4px 0 30px}
 #bio p{font-size:18px;margin-bottom:18px}#bio p:first-of-type{font-size:22px;line-height:1.4;font-weight:500}
-.niks{font-size:20px;padding:6px 0 30px}#fotos .niks{text-align:center;padding:90px 20px}
+.niks{font-size:20px;padding:6px 0 30px}
 /* Video */
 #video{background:var(--grijs)}
 #video>div{max-width:980px;margin:auto;padding:24px 40px 40px}
@@ -84,6 +84,8 @@ figcaption{font-size:16px;line-height:1.4;padding-top:10px}
 .klar{background:radial-gradient(circle at 78% 26%,#e9e4d666 0 9%,#0000 11%),radial-gradient(circle at 16% 66%,#c3ab8455 0 13%,#0000 15%),linear-gradient(100deg,#3d4146,#a8a79f 46%,#66645f)}
 /* Foto's */
 #fotos{background:#fff;padding:40px 36px 48px}
+.duo{display:flex;justify-content:center;gap:28px}.duo img{display:block;height:min(289px,29.5vw);width:auto}
+.duo figcaption{padding-top:8px;text-align:center;font:400 24px/1.2 Italiana,Georgia,serif}
 .rij{display:flex;gap:28px 22px}.rij+.rij{margin-top:22px}
 .rij figure{flex:var(--f) 1 0}
 .rij .kader,.rij .leeg{aspect-ratio:var(--f)}
@@ -144,7 +146,7 @@ footer a{overflow-wrap:anywhere}
  .vel{margin:0 3.2vw}
  #bio{padding:11px 11px 28px;gap:14px}.staand{aspect-ratio:2/3}#bio p{font-size:17px}#bio p:first-of-type{font-size:20px}
  #video>div{padding:20px 20px 36px}#video #audio{margin:44px 0 18px}
- #fotos{padding:26px 14px 36px}.rij{display:grid;gap:22px;justify-items:center}.rij figure{width:100%}.rij figure:not(.vol){width:76%}
+ #fotos{padding:26px 14px 36px}.duo{flex-direction:column;align-items:center;gap:24px}.duo img{width:72vw;height:auto}.rij{display:grid;gap:22px;justify-items:center}.rij figure{width:100%}.rij figure:not(.vol){width:76%}
  .band>div{padding:18px 20px 36px;gap:14px}.band h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #contact .vel{padding:12px 11px 16px}form{padding:20px 10px 34px}.stuur button{order:-1}.stuur{justify-content:flex-start}#melding{flex-basis:100%}
  #podium{height:calc(100svh - 78px)}.ins{height:69%}
@@ -203,7 +205,7 @@ footer a{overflow-wrap:anywhere}
 </div></section></div>
 
 <div data-pagina="fotos" hidden><section id="fotos" class="vel" aria-label="Foto's">
-  <p class="niks">Hier staat nog niks.</p>
+  <div class="duo"><figure><img src="beelden/mathias-altsax.webp" alt="Mathias lacht vanachter een altsax" width="1000" height="1000" loading="lazy"><figcaption>2025</figcaption></figure></div>
 </section></div>
 
 <div data-pagina="contact" hidden><section id="contact">
