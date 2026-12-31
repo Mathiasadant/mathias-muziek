@@ -29,9 +29,11 @@ nav div{max-width:980px;margin:auto;height:58px;padding:0 36px;display:flex;just
 nav a{display:flex;align-items:center;text-decoration:none;text-transform:uppercase;white-space:nowrap;font:400 16px/1.4 Raleway,"Helvetica Neue",Arial,sans-serif}
 nav a:hover,nav a[aria-current]{color:var(--zand)}
 
-/* Grote foto met naam. Eigen foto: vervang beelden/park.webp en haal de gele tekst weg */
+/* Grote foto met naam */
 #opening{position:relative;height:calc(100vh - 118px);height:calc(100svh - 118px);min-height:460px;max-height:900px;overflow:hidden;color:#fff}
-#opening img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 60%}
+#opening img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 59%}
+@media(max-width:1400px) and (hover:none) and (pointer:coarse){#opening img{width:108%;margin-left:-8%}}
+@media(max-width:820px),(max-width:1100px) and (orientation:portrait){#opening img{width:119%;margin-left:-19%}}
 #opening::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 25%,#1f1f1f73 60%)}
 .titel{position:absolute;z-index:1;right:max(7vw,20px);top:52%;transform:translateY(-50%)}
 .titel p{border-top:2px solid #fff;margin-top:clamp(12px,1.6vw,26px);padding-top:clamp(8px,1vw,16px);font-size:clamp(16px,1.9vw,30px);line-height:1.3}
@@ -59,7 +61,7 @@ h1{font:700 clamp(56px,7.4vw,124px)/.95 Syne,system-ui,sans-serif;letter-spacing
 /* Bio */
 #bio{display:grid;grid-template-columns:minmax(0,439fr) minmax(0,464fr);gap:20px;padding:23px 31px 57px 26px}
 .leeg{display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(circle at 74% 20%,#e6d3ab 0 7%,#0000 8%),radial-gradient(circle at 28% 34%,#c6a878 0 11%,#0000 12%),radial-gradient(circle at 60% 48%,#b3946766 0 15%,#0000 16%),linear-gradient(160deg,#a99679,#4a4038)}
-.staand{position:relative;aspect-ratio:439/771}.staand img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.staand{position:relative;aspect-ratio:439/771}.staand img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .kop,.band h2{font:400 clamp(50px,6.2vw,76px)/1.05 Italiana,Georgia,serif;text-transform:uppercase}
 #bio .kop{text-align:center;margin:4px 0 30px}
 #bio p{font-size:18px;margin-bottom:18px}#bio p:first-of-type{font-size:22px;line-height:1.4;font-weight:500}
@@ -72,6 +74,7 @@ h1{font:700 clamp(56px,7.4vw,124px)/.95 Syne,system-ui,sans-serif;letter-spacing
 figcaption{font-size:16px;line-height:1.4;padding-top:10px}
 .kader{position:relative;overflow:hidden}
 .kader img{position:absolute;left:50%;top:50%;height:auto;width:var(--b);transform:translate(-50%,-50%) rotate(var(--r))}
+.kader .vul{left:0;top:0;width:100%;height:100%;object-fit:cover;transform:none}
 .twee .kader{aspect-ratio:16/9}
 /* Audio, onder de video's: balkje van de speler, tot er een echte opname staat */
 #video #audio{margin-top:56px}
@@ -163,13 +166,13 @@ footer a{overflow-wrap:anywhere}
 <main>
 <div data-pagina="home">
 <section id="opening">
-  <img src="beelden/park.webp" alt="Bank in een park" width="1800" height="1200">
+  <img src="beelden/mathias-home.webp" alt="Mathias lacht, met een altsax om de hals" width="1163" height="1066">
   <div class="titel"><h1>Mathias<br>Adant</h1><p>Sopraansax, altsax &amp; klarinet<span>Jazz, klassiek, blues &amp; bigband</span></p></div>
 </section>
 </div>
 
 <div data-pagina="instrumenten" hidden>
-<details id="bronnen"><summary aria-label="Wie maakte de foto's?">i</summary><small>Foto van het park: Ryan Conrow, via <a href="https://www.pexels.com/photo/selective-focus-photography-of-brown-wooden-bench-1178495/">Pexels</a>. Foto bij de bio: Maksim Goncharenok, via <a href="https://www.pexels.com/photo/a-wooden-bench-on-the-park-near-the-trees-5552809/">Pexels</a>. De instrumenten zijn voorbeeldfoto's: Yamaha Corporation, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg">sopraansax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.png">altsax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Clarinet_YCL-457II-22.png">klarinet</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Bewerkt: uitgesneden, verkleind en deels wazig gemaakt.</small></details>
+<details id="bronnen"><summary aria-label="Wie maakte de foto's?">i</summary><small>De instrumenten zijn voorbeeldfoto's: Yamaha Corporation, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg">sopraansax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.png">altsax</a>, <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Clarinet_YCL-457II-22.png">klarinet</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Bewerkt: uitgesneden, verkleind en deels wazig gemaakt.</small></details>
 <section id="podium" aria-label="De instrumenten">
   <div id="lichten"></div>
   <div id="drie" aria-hidden="true"></div>
@@ -183,7 +186,7 @@ footer a{overflow-wrap:anywhere}
 </div>
 
 <div data-pagina="bio" hidden><section id="bio" class="vel">
-  <div class="staand"><img src="beelden/bio.webp" alt="Bank in een park" width="1000" height="1500"></div>
+  <div class="staand"><img src="beelden/mathias-bio.webp" alt="Mathias leunt tegen een betonnen pilaar, met een altsax" width="760" height="1140"></div>
   <div>
     <h2 class="kop" tabindex="-1">Biografie</h2>
     <!-- Tekst goedgekeurd door Mathias. Alleen de eerste alinea is groter en vetter. -->
@@ -209,7 +212,7 @@ footer a{overflow-wrap:anywhere}
 </section></div>
 
 <div data-pagina="contact" hidden><section id="contact">
-  <div class="band"><div><h2 tabindex="-1">Contact</h2><div class="kader alt" style="--b:52%;--r:40deg"><img src="beelden/altsax.webp" alt=""></div></div></div>
+  <div class="band"><div><h2 tabindex="-1">Contact</h2><div class="kader"><img class="vul" src="beelden/mathias-contact.webp" alt="Mathias lacht en leunt tegen een pilaar, met een altsax" width="1080" height="720"></div></div></div>
   <div class="vel"><form id="formulier">
     <input id="f-voornaam" name="Voornaam" placeholder="Voornaam" aria-label="Voornaam" autocomplete="given-name" required>
     <input id="f-achternaam" name="Achternaam" placeholder="Achternaam" aria-label="Achternaam" autocomplete="family-name" required>

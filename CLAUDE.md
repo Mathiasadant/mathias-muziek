@@ -17,7 +17,7 @@
 - Stijlen: jazz, klassiek, blues en bigband.
 - De biotekst is goedgekeurd. Verander er niets aan zonder vraag van Mathias. Schrijf "Mathias", niet "hij" of "zij".
 - Het formulier opent het mailprogramma van de bezoeker. Er is geen server en er wordt niets bewaard.
-- Het i-knopje op Instrumenten toont wie de foto's maakte. Vervangt een eigen foto een parkfoto, haal dan de vermelding van die parkfoto weg, hier en in de README. De makers van de instrumentfoto's blijven staan zolang die beelden gebruikt worden.
+- Het i-knopje op Instrumenten toont wie de instrumentfoto's maakte. De makers van de instrumentfoto's blijven staan zolang die beelden gebruikt worden.
 - Op de pagina Foto's komen alleen eigen foto's, geen foto's van instrumenten.
 
 ## Online
@@ -27,8 +27,7 @@
 - Kijk na elke wijziging op het echte adres of alles werkt.
 
 ## Nog aan te vullen
-- Home: brede eigen foto (nu een tijdelijke parkfoto).
+- Home, Bio en Contact: eigen foto's van Mathias (`mathias-home`, `mathias-bio`, `mathias-contact`), gekozen uit een reeks van 20. Geen jaartal eronder.
 - Logootje in het tabblad: bewust leeg. Later komt er een eigen foto van Mathias met een instrument.
-- Bio: staande eigen foto (nu een tijdelijke parkfoto).
 - Foto's: één eigen foto met "2025" eronder. Foto's staan even groot als de staande foto's op de fotopagina van Spencer Rubin (computer 289 px hoog, gsm 72% van de breedte), op vraag van Mathias. Nieuwe foto's komen erbij in `docs/index.html`, verkleind en zonder verborgen gegevens zoals de locatie.
 - Video en Audio: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.

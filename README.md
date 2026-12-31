@@ -6,13 +6,11 @@ Doel: tonen wie Mathias is als muzikant: instrumenten, stijlen en groepen, met l
 
 - `docs/index.html`: de hele site (alle pagina's, stijl en code)
 - `later/`: vakken voor filmpjes, opnames en foto's, klaar om te vullen
-- `docs/beelden/`: twee tijdelijke parkfoto's en de drie instrumenten, telkens scherp en wazig
+- `docs/beelden/`: foto's van Mathias en de drie instrumenten, telkens scherp en wazig
 - `docs/fonts/`: lettertypes, met licentie: Syne (naam en instrumentnamen), Figtree (tekst), Raleway (menu), Italiana (paginatitels)
 - `maak-voorbeeld.py`: maakt `voorbeeld.html`, een bestand om te openen in de browser
 
 ## Beelden
-Parkfoto (tijdelijk, tot er een foto van Mathias is): Ryan Conrow, via [Pexels](https://www.pexels.com/photo/selective-focus-photography-of-brown-wooden-bench-1178495/), [gratis te gebruiken](https://www.pexels.com/license/).
-Foto bij de bio (ook tijdelijk): Maksim Goncharenok, via [Pexels](https://www.pexels.com/photo/a-wooden-bench-on-the-park-near-the-trees-5552809/), zelfde voorwaarden.
 
 Instrumentfoto's: Yamaha Corporation, via Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/):
 [sopraansax](https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg), [altsax](https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.png), [klarinet](https://commons.wikimedia.org/wiki/File:Yamaha_Clarinet_YCL-457II-22.png).
