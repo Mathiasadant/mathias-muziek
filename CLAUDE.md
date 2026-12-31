@@ -28,6 +28,6 @@
 
 ## Nog aan te vullen
 - Home, Bio en Contact: eigen foto's van Mathias (`mathias-home`, `mathias-bio`, `mathias-contact`), gekozen uit een reeks van 20. Geen jaartal eronder.
-- Logootje in het tabblad: bewust leeg. Later komt er een eigen foto van Mathias met een instrument.
+- Icoontje in het tabblad: het gezicht uit de homefoto (`icoon-rond.png`), en op het beginscherm van een gsm `icoon-telefoon.png`. Zo dichtbij omdat het maar 16 tot 32 px groot getoond wordt.
 - Foto's: drie eigen foto's, met "2025", "2027" en "2027" eronder. Foto's staan even groot als de staande foto's op de fotopagina van Spencer Rubin (daar 289 px hoog, hier 271 px zodat er drie naast elkaar passen, gsm 72% van de breedte), op vraag van Mathias. Nieuwe foto's komen erbij in `docs/index.html`, verkleind en zonder verborgen gegevens zoals de locatie.
 - Video en Audio: daar staat "Hier staat nog niks." De vakken liggen klaar in `later/video-en-fotos.html`, met uitleg.
